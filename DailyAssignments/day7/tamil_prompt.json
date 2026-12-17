@@ -1,0 +1,66 @@
+{
+  "project": "Tamil Visuals - Chettinad Thai Pongal",
+  "base_template": {
+    "subject": "A Tamil family in the middle of preparing sakkarai pongal in a traditional Chettinad courtyard; one woman in a Kanchipuram silk saree tends a brass-rimmed clay pot while another family member arranges freshly harvested rice and sugarcane. The moment feels candid and lived-in, not staged.",
+    "setting": {
+      "place": "A traditional Chettinad home courtyard in Karaikudi, Sivaganga district, Tamil Nadu, India",
+      "era": "Present day, preserving the regional architecture and household customs",
+      "festival": "Thai Pongal, the Tamil harvest festival",
+      "time_of_day": "early morning"
+    },
+    "lighting": "Soft natural first-light entering the open courtyard, gentle shadows, realistic exposure",
+    "camera": {
+      "shot": "wide establishing shot",
+      "lens": "35mm",
+      "angle": "eye-level from the edge of the courtyard"
+    },
+    "palette": [
+      "weathered terracotta",
+      "lime-washed ivory",
+      "deep maroon silk",
+      "sugarcane green",
+      "natural brass"
+    ],
+    "style": "Photorealistic documentary photography, natural expressions, accurate Chettinad architectural details, restrained composition, believable everyday activity",
+    "aspect_ratio": "16:9",
+    "avoid": [
+      "generic North Indian palace or haveli architecture",
+      "Thanjavur temple architecture",
+      "generic costume presented as Kanchipuram silk",
+      "overcrowded postcard-style festival staging",
+      "unrelated religious symbols or rituals",
+      "neon colors and excessive decoration",
+      "plastic-looking food or props",
+      "distorted hands, faces, or cooking vessels",
+      "text, captions, logos, or watermarks"
+    ]
+  },
+  "image_variations": [
+    {
+      "image": 1,
+      "name": "Base image",
+      "change_from_base": "None",
+      "prompt": "Use base_template exactly as written."
+    },
+    {
+      "image": 2,
+      "name": "Golden-hour comparison",
+      "change_from_base": "Change only setting.time_of_day from 'early morning' to 'golden hour'. Keep every other field identical.",
+      "prompt": "Use base_template, changing only setting.time_of_day to 'golden hour'."
+    },
+    {
+      "image": 3,
+      "name": "Close-up comparison",
+      "change_from_base": "Start from the base template. Change only camera.shot from 'wide establishing shot' to 'close-up of the clay pot, rice and milk as the family member stirs'. Keep every other field identical.",
+      "prompt": "Use base_template, changing only camera.shot to 'close-up of the clay pot, rice and milk as the family member stirs'."
+    }
+  ],
+  "video_prompt": {
+    "instruction": "Use the same base_template. Do not change the subject, place, era, festival, lighting, camera setup, palette, style, aspect ratio, or avoid list. Add only this motion block.",
+    "motion": {
+      "subject_motion": "The family member gently stirs the sakkarai pongal once or twice; a little steam rises naturally from the pot; another family member places a small bowl of freshly harvested rice beside it. Movements are calm and realistic.",
+      "camera_move": "A slow, steady push-in from the courtyard establishing view toward the Pongal pot, with no cuts.",
+      "duration_seconds": 5
+    }
+  }
+}
