@@ -1,0 +1,34 @@
+﻿Student_ID,Name,Email,Phone,Course,Fee_Paid,City,Enrolled_Date,Status
+STU1001,Sample Student 01,student01@example.com,555-010-0001,Python,yes,Chennai,23-05-2025,enrolled
+STU1003,Sample Student 03,student03@example.com,555-010-0003,Python,yes,Madurai,19-02-2025,enrolled
+STU1005,Sample Student 05,,,Python,yes,,08-02-2025,enrolled
+STU1006,Sample Student 06,student06@example.com,555-010-0006,Data Science,yes,Salem,09-03-2025,enrolled
+STU1008,Sample Student 08,student08@example.com,555-010-0008,Machine Learning,yes,Chennai,15-01-2025,pending
+STU1009,Sample Student 09,student09@example.com,555-010-0009,Python,yes,Coimbatore,15-05-2025,enrolled
+STU1011,Sample Student 11,student11@example.com,555-010-0011,Python,yes,Chennai,17-06-2025,enrolled
+STU1012,Sample Student 12,student12@example.com,,Machine Learning,yes,Salem,21-02-2025,enrolled
+STU1014,Sample Student 14,student14@example.com,555-010-0014,Data Science,yes,Chennai,07-03-2025,enrolled
+STU1015,Sample Student 15,student15@example.com,555-010-0015,Machine Learning,yes,Coimbatore,24-04-2025,enrolled
+STU1017,Sample Student 17,student17@example.com,555-010-0017,Data Science,yes,Madurai,23-02-2025,enrolled
+STU1018,Sample Student 18,student18@example.com,,Python,yes,Chennai,11-02-2025,enrolled
+STU1020,Sample Student 20,student20@example.com,555-010-0020,Machine Learning,yes,Trichy,12-06-2025,pending
+STU1021,Sample Student 21,student21@example.com,555-010-0021,Python,yes,Chennai,24-02-2025,enrolled
+STU1023,Sample Student 23,student23@example.com,555-010-0023,Python,yes,Madurai,05-03-2025,enrolled
+STU1024,Sample Student 24,student24@example.com,555-010-0024,Machine Learning,yes,Chennai,10-06-2025,enrolled
+STU1026,Sample Student 26,student26@example.com,555-010-0026,Data Science,yes,Salem,02-05-2025,enrolled
+STU1027,Sample Student 27,student27@example.com,555-010-0027,Python,yes,Chennai,01-03-2025,enrolled
+STU1029,Sample Student 29,student29@example.com,555-010-0029,Python,yes,Coimbatore,12-01-2025,enrolled
+STU1030,Sample Student 30,student30@example.com,555-010-0030,Machine Learning,yes,,13-04-2025,enrolled
+STU1032,Sample Student 32,student32@example.com,,Data Science,yes,Chennai,26-05-2025,pending
+STU1033,Sample Student 33,student33@example.com,555-010-0033,Python,yes,Salem,23-06-2025,enrolled
+STU1035,Sample Student 35,student35@example.com,555-010-0035,Python,yes,Coimbatore,14-02-2025,enrolled
+STU1036,Sample Student 36,student36@example.com,555-010-0036,Data Science,yes,Madurai,10-04-2025,enrolled
+STU1038,Sample Student 38,student38@example.com,,Machine Learning,yes,Chennai,01-06-2025,enrolled
+STU1039,Sample Student 39,student39@example.com,555-010-0039,Python,yes,Salem,23-01-2025,enrolled
+STU1041,Sample Student 41,student41@example.com,555-010-0041,Machine Learning,yes,Chennai,21-02-2025,enrolled
+STU1042,Sample Student 42,student42@example.com,555-010-0042,Python,yes,Coimbatore,22-03-2025,enrolled
+STU1044,Sample Student 44,student44@example.com,,Python,yes,Chennai,05-02-2025,enrolled
+STU1045,Sample Student 45,student45@example.com,555-010-0045,Machine Learning,yes,Salem,28-02-2025,enrolled
+STU1047,Sample Student 47,student47@example.com,555-010-0047,Python,yes,Chennai,27-06-2025,enrolled
+STU1048,Sample Student 48,student48@example.com,555-010-0048,Data Science,yes,Coimbatore,04-04-2025,enrolled
+STU1050,Sample Student 50,student50@example.com,555-010-0050,Machine Learning,yes,Chennai,13-02-2025,enrolled

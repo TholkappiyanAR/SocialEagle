@@ -1,0 +1,262 @@
+{
+  "name": "Week3 Day3 - Student Enrollment ETL",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        0
+      ],
+      "id": "9754a9f2-cd8a-4824-ad50-2ef27d469589",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "15Flzi7uUeQIBSGXt1UMjpNjSOCEmK90R",
+          "mode": "list",
+          "cachedResultName": "students.csv",
+          "cachedResultUrl": "https://drive.google.com/file/d/15Flzi7uUeQIBSGXt1UMjpNjSOCEmK90R/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -608,
+        0
+      ],
+      "id": "aaaa96f9-de63-4f7b-8c22-1d4a11ec1d13",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "IgsVkCkVf11oypND",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "delimiter": ",",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -432,
+        0
+      ],
+      "id": "96b54d87-fc1c-4973-abb2-503100a36a7e",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Function to remove unnecessary whitespace\nfunction cleanText(value) {\n  return String(value ?? \"\")\n    .trim()\n    .replace(/\\s+/g, \" \");\n}\n\n// Function to convert text to Title Case\nfunction titleCase(value) {\n  return cleanText(value)\n    .toLowerCase()\n    .replace(/\\b\\w/g, char => char.toUpperCase());\n}\n\n// Function to standardize course names\nfunction cleanCourse(value) {\n  const course = cleanText(value).toLowerCase();\n\n  const courseMap = {\n    \"python\": \"Python\",\n    \"ml\": \"Machine Learning\",\n    \"machine learning\": \"Machine Learning\",\n    \"ds\": \"Data Science\",\n    \"data science\": \"Data Science\",\n    \"ai\": \"AI\",\n    \"artificial intelligence\": \"Artificial Intelligence\"\n  };\n\n  return courseMap[course] ?? titleCase(course);\n}\n\n// Get the current student record\nconst student = $input.item.json;\n\n// Return cleaned student data\nreturn {\n  json: {\n    Student_ID: cleanText(student.Student_ID).toUpperCase(),\n    Name: titleCase(student.Name),\n    Email: cleanText(student.Email).toLowerCase(),\n    Phone: cleanText(student.Phone),\n    Course: cleanCourse(student.Course),\n    Fee_Paid: cleanText(student.Fee_Paid).toLowerCase(),\n    City: titleCase(student.City),\n    Enrolled_Date: cleanText(student.Enrolled_Date),\n    Status: cleanText(student.Status).toLowerCase()\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "628480fd-36e4-420e-9cd1-b25d0e943d81",
+      "name": "Clean Student Data"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "Student_ID",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        -64,
+        0
+      ],
+      "id": "b03af534-fac6-438d-b900-3e422b6502da",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "eeb08329-4ab5-418a-87f0-0adcabec7e01",
+              "leftValue": "={{ $json.Fee_Paid }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        144,
+        0
+      ],
+      "id": "1e868a79-7182-4413-a3c8-666204aebd8d",
+      "name": "Filter Fee Paid Students"
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "students_clean.csv",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        0
+      ],
+      "id": "27416e19-4d7d-424e-85a4-8f1612b52276",
+      "name": "Generate Clean CSV"
+    },
+    {
+      "parameters": {
+        "name": "students_clean.csv",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "13uB4j4p7vzLRKYL6qDabS__RMJ7U99XO",
+          "mode": "list",
+          "cachedResultName": "SocialEagle-week3Day3",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/13uB4j4p7vzLRKYL6qDabS__RMJ7U99XO"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        592,
+        0
+      ],
+      "id": "af03481a-ab0b-445c-95a4-5273fe332789",
+      "name": "Upload Clean Students CSV",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "IgsVkCkVf11oypND",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Clean Student Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Student Data": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Filter Fee Paid Students",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Fee Paid Students": {
+      "main": [
+        [
+          {
+            "node": "Generate Clean CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Clean CSV": {
+      "main": [
+        [
+          {
+            "node": "Upload Clean Students CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1f030bdc-574e-44f1-8630-3a2e7bc6533d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ae2e3a733fba0327d072742d909ca25b5744a41e0339c0f8ccaa83cc9fcc282"
+  },
+  "nodeGroups": [],
+  "id": "dRL8QT1kzW3ElKID",
+  "tags": []
+}
