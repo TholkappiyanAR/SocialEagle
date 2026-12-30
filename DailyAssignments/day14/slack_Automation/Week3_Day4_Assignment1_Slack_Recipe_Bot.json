@@ -1,0 +1,266 @@
+{
+  "name": "Week3_Day4_Assignment1_Slack_Recipe_Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "channelId": {
+          "__rl": true,
+          "value": "C0D13D1H82Y",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        16
+      ],
+      "id": "606fe6d7-c7f5-406f-9c54-2a5460e76f13",
+      "name": "Slack Trigger",
+      "webhookId": "7f2383c8-7fb0-44d5-a110-e14f15df11af",
+      "credentials": {
+        "slackApi": {
+          "id": "kXRJNgqfkDHnUwza",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2bc82f3b-fc60-48f1-8a73-21413cfa7dec",
+              "name": "recipe_name",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "00810822-4479-4149-b3c8-49d7a9a3da33",
+              "name": "channel_id",
+              "value": "={{ $json.channel }}",
+              "type": "string"
+            },
+            {
+              "id": "050fd822-40b2-4385-ae1d-55fd0937698e",
+              "name": "user_id",
+              "value": "={{ $json.user }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -112,
+        16
+      ],
+      "id": "2ecce906-fb5c-47f3-afa1-91d86f1a05a3",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a helpful cooking and recipe assistant.\n\nGenerate a simple, delicious recipe for the following dish:\n\n{{ $json.recipe_name }}\n\nProvide the following information:\n- Recipe name\n- Preparation time\n- Cooking time\n- Number of servings\n- Ingredients with measurements\n- Step-by-step cooking instructions\n- Cooking tips\n\nReturn only valid JSON using the following structure:\n\n{\n  \"recipe_name\": \"\",\n  \"preparation_time\": \"\",\n  \"cooking_time\": \"\",\n  \"servings\": \"\",\n  \"ingredients\": [],\n  \"instructions\": [],\n  \"tips\": []\n}\n\nDo not include Markdown code fences or additional explanations.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        112,
+        16
+      ],
+      "id": "b43cbb76-db25-4a3b-8a5f-e8da3eaed56f",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "maxTokens": 2000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        48,
+        224
+      ],
+      "id": "b4126bd2-518a-4c40-a7c3-1ee41b25650a",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "Er9MdU6sMseOuwTB",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Step 1: Get the AI response\nconst rawText = $input.first().json.text;\n\n// Step 2: Remove Markdown code fences\nconst cleanText = rawText\n  .replace(/^```(?:json)?\\s*/i, \"\")\n  .replace(/\\s*```$/, \"\")\n  .trim();\n\n// Step 3: Convert string into JSON\nconst recipe = JSON.parse(cleanText);\n\n// Step 4: Get original Slack details\nconst channelId = $(\"Edit Fields\").first().json.channel_id;\nconst userId = $(\"Edit Fields\").first().json.user_id;\n\n// Step 5: Format ingredients\nconst ingredients = recipe.ingredients\n  .map(item => `• ${item}`)\n  .join(\"\\n\");\n\n// Step 6: Format cooking instructions\nconst instructions = recipe.instructions\n  .map((item, index) => `${index + 1}. ${item}`)\n  .join(\"\\n\");\n\n// Step 7: Format cooking tips\nconst tips = recipe.tips\n  .map(item => `• ${item}`)\n  .join(\"\\n\");\n\n// Step 8: Create Slack message\nconst message = `🍽️ *${recipe.recipe_name}*\n\n⏱️ *Preparation Time:* ${recipe.preparation_time}\n🔥 *Cooking Time:* ${recipe.cooking_time}\n👥 *Servings:* ${recipe.servings}\n\n🛒 *Ingredients*\n${ingredients}\n\n👨‍🍳 *Cooking Instructions*\n${instructions}\n\n💡 *Cooking Tips*\n${tips}\n\nEnjoy your meal! 😋`;\n\n// Step 9: Return formatted output\nreturn [\n  {\n    json: {\n      recipe_name: recipe.recipe_name,\n      channel_id: channelId,\n      user_id: userId,\n      recipe: recipe,\n      message: message\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        16
+      ],
+      "id": "87976dc3-5019-48d4-b688-a90f3f89b53a",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.channel_id }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.message }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        640,
+        16
+      ],
+      "id": "6f2f09cf-d0e6-4fe1-884e-795cb0d5f312",
+      "name": "Send a message",
+      "webhookId": "5a615726-c782-4587-bbf4-8f9a665f1a8d",
+      "credentials": {
+        "slackApi": {
+          "id": "kXRJNgqfkDHnUwza",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3467ee9e-accb-4ce0-b93f-44a8117f0b4b",
+              "leftValue": "={{ !$json.bot_id && !$json.subtype && !!$json.user && !!$json.text }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -272,
+        16
+      ],
+      "id": "236ab075-a211-484c-b255-a36ba17fb1dd",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Slack Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4cf1162e-75b2-4686-99bb-d3e94e36574f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ae2e3a733fba0327d072742d909ca25b5744a41e0339c0f8ccaa83cc9fcc282"
+  },
+  "nodeGroups": [],
+  "id": "sAbNklRmFZdNtqxJ",
+  "tags": []
+}
