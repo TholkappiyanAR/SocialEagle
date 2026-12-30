@@ -1,0 +1,135 @@
+{
+  "name": "Week3_Day4_Assignment2_Sheets_to_Gmail",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        0
+      ],
+      "id": "1806a307-5669-458e-b87c-e1447779263f",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1tCEGOhfj-bqr8g-9w2sPq6U7bzwK8HL5zMpoBlIre5I",
+          "mode": "list",
+          "cachedResultName": "Week3_Day4_Assignment2_Student_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tCEGOhfj-bqr8g-9w2sPq6U7bzwK8HL5zMpoBlIre5I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tCEGOhfj-bqr8g-9w2sPq6U7bzwK8HL5zMpoBlIre5I/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -304,
+        0
+      ],
+      "id": "5295b21d-a364-40cd-aaa9-4fced5dc3de8",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QFk0fhPNmZrnJB3j",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst rows = $input.all()\n  .map(item => item.json)\n  .filter(row => String(row.name ?? \"\").trim() !== \"\");\n\n// Do not send an email if the sheet is empty\nif (rows.length === 0) {\n  return [];\n}\n\n// Format all student records\nconst studentDetails = rows.map((student, index) => {\n  return `${index + 1}. Name: ${student.name}\n   Course: ${student.course || \"N/A\"}\n   Status: ${student.status || \"N/A\"}`;\n}).join(\"\\n\\n\");\n\n// Create email subject\nconst subject = \"Data Summary from Google Sheet\";\n\n// Create email body\nconst body = `Hi,\n\nHere is the latest student data from Google Sheets.\n\nTotal Students: ${rows.length}\n\n${studentDetails}\n\nRegards,\nYour Automation Bot`;\n\n// Return one consolidated email\nreturn [\n  {\n    json: {\n      subject: subject,\n      body: body,\n      total_students: rows.length\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "628271d9-b9e1-4ebf-ab01-7752519f66dd",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "tholkappiyanar@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        144,
+        0
+      ],
+      "id": "293b8991-c6b9-4909-a5d4-14de98fc2a08",
+      "name": "Send a message",
+      "webhookId": "809a5c89-59fe-46aa-b947-28abfc08f3cc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "I7Gtz5c0x9iHjwdF",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6d8b7ad3-05eb-45f2-bd67-0aa0ab045bb3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ae2e3a733fba0327d072742d909ca25b5744a41e0339c0f8ccaa83cc9fcc282"
+  },
+  "nodeGroups": [],
+  "id": "O6JRD1WC62xoJzkp",
+  "tags": []
+}
